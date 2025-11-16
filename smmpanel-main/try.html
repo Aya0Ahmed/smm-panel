@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>API Dropdown</title>
+</head>
+<body>
+  <h2>Select Item</h2>
+  <select id="dropdown">
+    <option>Loading...</option>
+  </select>
+<select id="servicesDropdown">
+    <option value="">Select a Service</option>
+</select>
+
+<script>
+    async function loadServices() {
+        try {
+            const response = await fetch("https://localhost:7220/api/apitest/services"); 
+            const data = await response.json();
+
+            const dropdown = document.getElementById("servicesDropdown");
+            data.forEach(service => {
+                let option = document.createElement("option");
+                option.value = service.service;   // service ID
+                option.textContent = service.name; // service name
+                dropdown.appendChild(option);
+            });
+
+        } catch (error) {
+            console.error("Error loading services:", error);
+        }
+    }
+
+    // Load services when page loads
+    window.onload = loadServices;
+</script>
+</body>
+</html>
